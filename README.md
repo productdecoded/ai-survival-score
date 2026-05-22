@@ -140,12 +140,18 @@ in parallel.
 This dramatically reduced iteration time.
 
 **📊 Simulated Build Metrics**
+
 Metric	Value
-Build Runtime	~18 seconds
-Agents in Parallel	3
-Estimated Tokens Processed	~48k
-Agent Throughput	~1540 tok/s
-Dev Loop Compression	~12x
+
+Build Runtime:	~18 seconds
+
+Agents in Parallel:	3
+
+Estimated Tokens Processed:	~48k
+
+Agent Throughput:	~1540 tok/s
+
+Dev Loop Compression:	~12x
 
 **🧪 Running Locally**
 
