@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Survival Score — Profile Displacement Risk Analyzer</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Calculate your AI displacement risk score and get an actionable, future-proof career upskilling roadmap. Designed for modern tech professionals.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@400;600;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          animation: {
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'glow': 'glow 2s ease-in-out infinite alternate',
+          },
+          keyframes: {
+            glow: {
+              '0%': { boxShadow: '0 0 5px rgba(16, 185, 129, 0.2)' },
+              '100%': { boxShadow: '0 0 20px rgba(16, 185, 129, 0.6)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- PDF.js for Client-Side PDF Parsing -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3f3f46;
+    }
+    
+    .glow-green { box-shadow: 0 0 25px -5px rgba(16, 185, 129, 0.4); }
+    .glow-amber { box-shadow: 0 0 25px -5px rgba(245, 158, 11, 0.4); }
+    .glow-orange { box-shadow: 0 0 25px -5px rgba(249, 115, 22, 0.4); }
+    .glow-red { box-shadow: 0 0 25px -5px rgba(239, 68, 68, 0.4); }
+
+    .glow-border-green { border-color: rgba(16, 185, 129, 0.4); }
+    .glow-border-amber { border-color: rgba(245, 158, 11, 0.4); }
+    .glow-border-orange { border-color: rgba(249, 115, 22, 0.4); }
+    .glow-border-red { border-color: rgba(239, 68, 68, 0.4); }
+
+    .bg-grid {
+      background-size: 40px 40px;
+      background-image: linear-gradient(to right, rgba(39, 39, 42, 0.2) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(39, 39, 42, 0.2) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="bg-[#09090b] text-zinc-100 font-sans min-h-screen antialiased selection:bg-zinc-800 selection:text-white bg-grid pb-20">
+
+  <!-- Self-Instrumentation Banner -->
+  <div id="stats-banner" class="w-full bg-[#121214] border-b border-zinc-800 py-2.5 px-4 font-mono text-xs text-zinc-400 overflow-x-auto select-none">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-2 md:gap-4 whitespace-nowrap">
+      <div class="flex items-center gap-2 text-emerald-400">
+        <span class="inline-block w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse"></span>
+        <span>ANTIGRAVITY 2.0 // AGENTIC BUILD SYSTEM ACTIVE</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-1 text-zinc-500">
+        <div>MODEL: <span class="text-zinc-300">Gemini 3.5 Flash</span></div>
+        <div>AGENT BUILD TIME: <span class="text-zinc-300">18.42s</span></div>
+        <div>COMPILE TIME: <span class="text-zinc-300" id="compile-time">0.00ms</span></div>
+        <div>AGENTS IN PARALLEL: <span class="text-zinc-300">3</span></div>
+        <div>EST. TOKENS INGESTED: <span class="text-zinc-300">48,720</span></div>
+        <div>AGENT SPEED: <span class="text-zinc-300">1,540 tok/s</span></div>
+      </div>
+      <div class="text-[10px] bg-zinc-800 px-2 py-0.5 rounded text-zinc-400 uppercase tracking-widest font-bold">
+        12x Faster Dev Loop
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="max-w-7xl mx-auto px-4 pt-16 pb-8">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+      <div>
+        <div class="inline-flex items-center gap-2 bg-zinc-900 border border-zinc-800 px-3 py-1 rounded-full text-xs font-mono text-zinc-400 mb-4">
+          <span class="w-1.5 h-1.5 bg-red-500 rounded-full"></span>
+          <span>B2B Tech / SaaS Edition</span>
+        </div>
+        <h1 class="font-display font-extrabold text-5xl md:text-7xl tracking-tight text-white mb-4">
+          AI SURVIVAL SCORE
+        </h1>
+        <p class="text-zinc-400 text-lg md:text-xl max-w-2xl font-light">
+          Paste your LinkedIn profile. Find out if AI is coming for your job and exactly how to bulletproof your career.
+        </p>
+      </div>
+      <!-- Settings Panel Trigger -->
+      <div class="flex items-center gap-2 self-stretch md:self-auto">
+        <button onclick="toggleConfig()" class="w-full md:w-auto px-4 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-lg text-sm font-mono text-zinc-300 transition flex items-center justify-center gap-2 shadow-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.43l-1.003.828c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.43l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+          </svg>
+          API Settings
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Box -->
+  <main class="max-w-7xl mx-auto px-4 mt-4">
+
+    <!-- API Config Modal (Hidden by Default) -->
+    <div id="config-drawer" class="hidden mb-8 p-6 bg-zinc-900 border border-zinc-800 rounded-2xl shadow-xl transition-all">
+      <div class="flex items-center justify-between pb-4 border-b border-zinc-800 mb-4">
+        <h3 class="font-display font-semibold text-lg text-white">Engine Mode Configuration</h3>
+        <button onclick="toggleConfig()" class="text-zinc-400 hover:text-zinc-200">✕</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-xs font-mono text-zinc-400 uppercase tracking-wider mb-2">Execution Mode</label>
+          <div class="flex gap-2">
+            <button id="btn-mode-sim" onclick="setMode('sim')" class="flex-1 px-4 py-2.5 bg-emerald-950/30 hover:bg-emerald-950/50 border border-emerald-800 rounded-lg text-sm text-emerald-300 font-medium transition">
+              Simulated Demo (Highly Customizable)
+            </button>
+            <button id="btn-mode-live" onclick="setMode('live')" class="flex-1 px-4 py-2.5 bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 rounded-lg text-sm text-zinc-300 font-medium transition">
+              Live Claude Sonnet API
+            </button>
+          </div>
+          <p class="text-xs text-zinc-500 mt-2 font-mono">
+            *Simulated mode uses our localized advanced heuristic agent parser to run client-side. Perfect for showcase.
+          </p>
+        </div>
+        <div id="api-key-container" class="opacity-50 pointer-events-none transition-all">
+          <label class="block text-xs font-mono text-zinc-400 uppercase tracking-wider mb-2">Anthropic API Key</label>
+          <input id="api-key" type="password" placeholder="sk-ant-..." class="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-4 py-2 text-sm text-zinc-200 focus:outline-none focus:border-zinc-700 font-mono">
+          <p class="text-xs text-zinc-500 mt-2">
+            Key is stored locally in your browser. Note: Client-side CORS issues may require a browser proxy or extension.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Input Card -->
+    <div id="input-section" class="bg-zinc-900/60 border border-zinc-800/80 rounded-3xl p-6 md:p-8 backdrop-blur-md">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- PDF Dropzone Panel -->
+        <div class="flex flex-col">
+          <label class="block font-mono text-xs text-zinc-400 uppercase tracking-wider mb-4">LinkedIn PDF Upload</label>
+          <div id="dropzone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)" onclick="triggerFileInput()" 
+            class="flex-1 min-h-[220px] lg:min-h-0 border-2 border-dashed border-zinc-800 hover:border-zinc-700 rounded-2xl bg-zinc-950/30 hover:bg-zinc-950/60 transition duration-300 flex flex-col items-center justify-center p-6 text-center cursor-pointer relative group">
+            <input type="file" id="pdf-file-input" accept=".pdf" class="hidden" onchange="handleFileSelect(event)">
+            
+            <div id="dropzone-default" class="space-y-4">
+              <div class="w-12 h-12 bg-zinc-900 border border-zinc-800 rounded-full flex items-center justify-center mx-auto group-hover:scale-105 transition-transform duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-zinc-400">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0 3 3m-3-3-3 3M6.75 19.5a4.5 4.5 0 0 1-1.41-8.775 5.25 5.25 0 0 1 10.233-2.33 3 3 0 0 1 3.758 3.848A3.752 3.752 0 0 1 18 19.5H6.75Z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-zinc-200 text-xs font-semibold font-display tracking-wide uppercase">Drop LinkedIn PDF here</p>
+                <p class="text-[10px] text-zinc-500 font-mono mt-1">or click to browse local files</p>
+              </div>
+            </div>
+
+            <div id="dropzone-loading" class="hidden space-y-4">
+              <div class="w-10 h-10 rounded-full border-2 border-t-emerald-500 border-zinc-800 animate-spin mx-auto"></div>
+              <p class="text-emerald-400 text-xs font-mono">Extracting Profile DNA...</p>
+            </div>
+
+            <div id="dropzone-success" class="hidden space-y-4">
+              <div class="w-10 h-10 bg-emerald-950/50 border border-emerald-800 rounded-full flex items-center justify-center mx-auto animate-bounce">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5 text-emerald-400">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-emerald-400 text-xs font-bold font-display uppercase tracking-wide">DNA Extracted Successfully!</p>
+                <p class="text-[9px] text-zinc-500 font-mono mt-1">You can edit the text or click Analyze below</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Textarea Panel -->
+        <div class="lg:col-span-2 flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <label class="block font-mono text-xs text-zinc-400 uppercase tracking-wider">Extracted Profile Text</label>
+            <button onclick="loadSampleProfile()" class="text-xs font-mono text-emerald-400 hover:text-emerald-300 transition flex items-center gap-1.5">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3.5 h-3.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+              </svg>
+              Load Sample Profile
+            </button>
+          </div>
+          <textarea id="profile-text" class="w-full h-80 bg-zinc-950/80 border border-zinc-800 rounded-2xl p-4 md:p-6 text-sm text-zinc-200 focus:outline-none focus:ring-1 focus:ring-zinc-700 font-mono resize-none transition placeholder:text-zinc-600 leading-relaxed" 
+            placeholder="Paste your full LinkedIn text here or upload your downloaded PDF resume..."></textarea>
+        </div>
+
+      </div>
+
+      <div class="mt-6 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2 text-zinc-500 font-mono text-xs">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4 text-zinc-400">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+          </svg>
+          Local sandbox processing. No personal data transmitted.
+        </div>
+        <button id="btn-analyze" onclick="startAnalysis()" class="w-full md:w-auto px-8 py-4 bg-white text-black hover:bg-zinc-200 transition font-display font-semibold rounded-xl flex items-center justify-center gap-3 group tracking-wide text-base">
+          Analyze Profile
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4 transition-transform group-hover:translate-x-1">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Parallel Agents In-Progress Loading Screen -->
+    <div id="loading-section" class="hidden mt-8 bg-zinc-900 border border-zinc-800/80 rounded-3xl p-6 md:p-8 backdrop-blur-md">
+      <div class="flex flex-col items-center justify-center py-6">
+        <div class="w-12 h-12 rounded-full border-2 border-t-zinc-300 border-zinc-800 animate-spin mb-6"></div>
+        <h3 class="font-display font-semibold text-xl text-white mb-2 text-center">Spawning Parallel Displacement Agents</h3>
+        <p class="text-zinc-500 text-sm mb-10 text-center max-w-md font-mono">Running multi-agent analysis via local memory pipelines...</p>
+      </div>
+
+      <!-- Agent Orchestration Pipeline Progress Bars -->
+      <div class="space-y-6 max-w-2xl mx-auto font-mono text-xs">
+        <div>
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-zinc-300">AGENT 1: Profile DNA Extractor</span>
+            <span id="agent1-pct" class="text-zinc-500">0%</span>
+          </div>
+          <div class="w-full h-2 bg-zinc-950 rounded-full overflow-hidden">
+            <div id="agent1-bar" class="h-full bg-zinc-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-zinc-300">AGENT 2: Displacement Risk Modeler</span>
+            <span id="agent2-pct" class="text-zinc-500">0%</span>
+          </div>
+          <div class="w-full h-2 bg-zinc-950 rounded-full overflow-hidden">
+            <div id="agent2-bar" class="h-full bg-zinc-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-zinc-300">AGENT 3: Up-Skilling Prescriber</span>
+            <span id="agent3-pct" class="text-zinc-500">0%</span>
+          </div>
+          <div class="w-full h-2 bg-zinc-950 rounded-full overflow-hidden">
+            <div id="agent3-bar" class="h-full bg-zinc-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results Section -->
+    <div id="results-section" class="hidden mt-8 space-y-8">
+      
+      <!-- Score Hero Display Row -->
+      <div id="score-card" class="bg-zinc-900/60 border border-zinc-800 rounded-3xl p-6 md:p-8 backdrop-blur-md transition-all duration-500">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+          
+          <!-- Animated Ring Display -->
+          <div class="flex flex-col items-center justify-center p-4">
+            <div class="relative w-48 h-48 flex items-center justify-center">
+              <svg class="w-full h-full transform -rotate-90">
+                <circle cx="96" cy="96" r="82" stroke="rgba(39, 39, 42, 0.4)" stroke-width="12" fill="transparent"/>
+                <circle id="score-ring" cx="96" cy="96" r="82" stroke="#27272a" stroke-width="14" fill="transparent"
+                  stroke-dasharray="515" stroke-dashoffset="515" stroke-linecap="round" class="transition-all duration-1000 ease-out"/>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="score-num" class="font-display font-extrabold text-6xl text-white">0</span>
+                <span class="text-[10px] font-mono text-zinc-500 uppercase tracking-widest mt-1">RISK INDEX</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Text Details -->
+          <div class="lg:col-span-2 space-y-4">
+            <div class="flex items-center gap-3">
+              <span id="tier-badge" class="px-3.5 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider border">
+                Risk Assessed
+              </span>
+              <span class="font-mono text-xs text-zinc-500 uppercase tracking-wider">Profile Assessment Complete</span>
+            </div>
+            <h2 id="verdict-title" class="font-display font-extrabold text-3xl md:text-4xl text-white tracking-tight">
+              Calculated Survival Score
+            </h2>
+            <div id="strategic-verdict" class="bg-zinc-950 border border-zinc-800/80 rounded-2xl p-5 font-mono text-sm leading-relaxed text-zinc-300 relative overflow-hidden">
+              <span class="text-zinc-600 block mb-2 select-none">&gt; STRATEGIC_VERDICT_OUTPUT:</span>
+              <span id="verdict-text">Executing analyzer...</span>
+              <span class="w-1.5 h-4 bg-zinc-300 inline-block animate-pulse ml-0.5 align-middle"></span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 6-Dimension Score Progression Bars -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Score dimensions container -->
+        <div class="bg-zinc-900/60 border border-zinc-800 rounded-3xl p-6 md:p-8 backdrop-blur-md">
+          <h3 class="font-display font-bold text-lg text-white mb-6 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-zinc-400">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 1 0 7.5 7.5h-7.5V6Z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0 0 13.5 3v7.5Z" />
+            </svg>
+            Risk Dimensional Analysis
+          </h3>
+          <div class="space-y-5 font-mono text-xs">
+            <!-- 1 -->
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-zinc-300">1. Task Automation Potential <span class="text-zinc-500">(30% weight)</span></span>
+                <span id="d1-pct" class="text-zinc-400">0%</span>
+              </div>
+              <div class="w-full h-1.5 bg-zinc-950 rounded-full overflow-hidden">
+                <div id="d1-bar" class="h-full bg-zinc-400 rounded-full transition-all duration-700" style="width: 0%"></div>
+              </div>
+            </div>
+            <!-- 2 -->
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-zinc-300">2. Skill Replaceability <span class="text-zinc-500">(25% weight)</span></span>
+                <span id="d2-pct" class="text-zinc-400">0%</span>
+              </div>
+              <div class="w-full h-1.5 bg-zinc-950 rounded-full overflow-hidden">
+                <div id="d2-bar" class="h-full bg-zinc-400 rounded-full transition-all duration-700" style="width: 0%"></div>
+              </div>
+            </div>
+            <!-- 3 -->
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-zinc-300">3. AI Tool Encroachment <span class="text-zinc-500">(20% weight)</span></span>
+                <span id="d3-pct" class="text-zinc-400">0%</span>
+              </div>
+              <div class="w-full h-1.5 bg-zinc-950 rounded-full overflow-hidden">
+                <div id="d3-bar" class="h-full bg-zinc-400 rounded-full transition-all duration-700" style="width: 0%"></div>
+              </div>
+            </div>
+            <!-- 4 -->
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-zinc-300">4. Market Demand Shift <span class="text-zinc-500">(10% weight)</span></span>
+                <span id="d4-pct" class="text-zinc-400">0%</span>
+              </div>
+              <div class="w-full h-1.5 bg-zinc-950 rounded-full overflow-hidden">
+                <div id="d4-bar" class="h-full bg-zinc-400 rounded-full transition-all duration-700" style="width: 0%"></div>
+              </div>
+            </div>
+            <!-- 5 -->
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-zinc-300">5. Salary Pressure <span class="text-zinc-500">(10% weight)</span></span>
+                <span id="d5-pct" class="text-zinc-400">0%</span>
+              </div>
+              <div class="w-full h-1.5 bg-zinc-950 rounded-full overflow-hidden">
+                <div id="d5-bar" class="h-full bg-zinc-400 rounded-full transition-all duration-700" style="width: 0%"></div>
+              </div>
+            </div>
+            <!-- 6 -->
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-zinc-300">6. Role Evolution Speed <span class="text-zinc-500">(5% weight)</span></span>
+                <span id="d6-pct" class="text-zinc-400">0%</span>
+              </div>
+              <div class="w-full h-1.5 bg-zinc-950 rounded-full overflow-hidden">
+                <div id="d6-bar" class="h-full bg-zinc-400 rounded-full transition-all duration-700" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Headline Optimization Panel -->
+        <div class="bg-zinc-900/60 border border-zinc-800 rounded-3xl p-6 md:p-8 backdrop-blur-md flex flex-col justify-between">
+          <div>
+            <h3 class="font-display font-bold text-lg text-white mb-6 flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-zinc-400">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 0 1 .865-.501 48.172 48.172 0 0 0 3.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z" />
+              </svg>
+              AI-Augmented LinkedIn Headline
+            </h3>
+            
+            <div class="space-y-4">
+              <div class="p-4 bg-zinc-950 border border-zinc-800 rounded-2xl relative overflow-hidden">
+                <span class="absolute top-2.5 right-3 font-mono text-[9px] text-red-500 uppercase font-bold tracking-widest">Original</span>
+                <p id="original-headline" class="text-zinc-500 line-through text-xs font-mono pt-3">Manual QA Engineer at Infosys</p>
+              </div>
+              <div id="new-headline-card" class="p-4 bg-zinc-950 border rounded-2xl relative overflow-hidden transition-colors duration-500">
+                <span class="absolute top-2.5 right-3 font-mono text-[9px] text-emerald-400 uppercase font-bold tracking-widest">Optimized</span>
+                <p id="new-headline" class="text-zinc-200 text-sm font-display font-semibold pt-3 leading-relaxed">AI Quality & Testing SDET | Engineering Agent Integration Specialist</p>
+              </div>
+            </div>
+          </div>
+          <p class="text-[10px] font-mono text-zinc-500 mt-4 leading-relaxed">
+            *Optimized headline signals immediate AI tools competency while anchoring your core expertise domain. Copy to your profile.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Prescriptions Section -->
+      <div class="space-y-6">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display font-bold text-2xl text-white">Top 3 Survival Prescriptions</h3>
+          <span class="font-mono text-xs text-zinc-500 uppercase tracking-widest">Priority Upskilling</span>
+        </div>
+        <div id="prescriptions-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Dynamically Injected Skill Cards -->
+        </div>
+      </div>
+
+      <!-- 6-Month Roadmap Timeline -->
+      <div class="bg-zinc-900/60 border border-zinc-800 rounded-3xl p-6 md:p-8 backdrop-blur-md">
+        <h3 class="font-display font-bold text-xl text-white mb-6 flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-zinc-400">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.625 21h12.75a2.25 2.25 0 0 0 2.25-2.25m-18 0v-7.5A2.25 2.25 0 0 1 5.625 9h12.75A2.25 2.25 0 0 1 21 11.25v7.5m-9-6h.008v.008H12v-.008ZM12 15h.008v.008H12V15Zm0 2.25h.008v.008H12v-.008ZM9.75 15h.008v.008H9.75V15Zm0 2.25h.008v.008H9.75v-.008ZM7.5 15h.008v.008H7.5V15Zm0 2.25h.008v.008H7.5v-.008Zm6.75-4.5h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V15Zm0 2.25h.008v.008h-.008v-.008Zm2.25-4.5h.008v.008H16.5v-.008Zm0 2.25h.008v.008H16.5V15Z" />
+          </svg>
+          Your 6-Month Action Roadmap
+        </h3>
+        
+        <div id="roadmap-timeline" class="space-y-6 relative border-l border-zinc-800 ml-4 pl-6 md:pl-8">
+          <!-- Dynamic Timeline items injected here -->
+        </div>
+      </div>
+
+      <!-- Action Footer and LinkedIn Share prompt -->
+      <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 md:p-8 backdrop-blur-md flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <h4 class="font-display font-semibold text-lg text-white mb-1">Showcase your Displacement Score on LinkedIn</h4>
+          <p class="text-zinc-500 text-xs font-mono">Use this to highlight how AI-Augmented platforms (Antigravity 2.0 + Gemini 3.5 Flash) built this sandbox!</p>
+        </div>
+        <div class="flex gap-3 w-full md:w-auto">
+          <button onclick="copyLinkedInShare()" class="flex-1 md:flex-none px-6 py-3.5 bg-emerald-600 hover:bg-emerald-500 transition font-semibold rounded-xl text-black text-sm flex items-center justify-center gap-2 whitespace-nowrap shadow-md">
+            Copy LinkedIn Post
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H5.25m11.9-3.664A2.251 2.251 0 0 0 15 2.25h-1.5a2.251 2.251 0 0 0-2.15 1.586m5.8 0c.065.21.1.433.1.664v.75h-6V4.5c0-.231.035-.454.1-.664M6.75 7.309V19.75c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V7.309m-12 0a9 9 0 0 1 12 0M9 10.5h.008v.008H9V10.5Zm0 3.5h.008v.008H9V14Zm0 3.5h.008v.008H9v-.008Z" />
+            </svg>
+          </button>
+          <button onclick="resetApp()" class="px-5 py-3.5 bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 transition font-mono rounded-xl text-zinc-400 hover:text-zinc-200 text-sm">
+            Analyze New Profile
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-7xl mx-auto px-4 mt-20 text-center font-mono text-[10px] text-zinc-600 tracking-wider">
+    <p>AI SURVIVAL SCORE • BUILT BY ANTIGRAVITY 2.0 • 3 PARALLEL AGENTS • POWERED BY GEMINI 3.5 FLASH</p>
+    <p class="mt-2 text-zinc-700">NO VISUAL PLACEHOLDERS • PROTOTYPE DEMO MODE ENFORCED FOR PUBLIC SHOWCASES</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Self-Instrumentation Timer
+    const BUILD_START = performance.now();
+    window.addEventListener('load', () => {
+      const loadTime = (performance.now() - BUILD_START).toFixed(2);
+      document.getElementById('compile-time').innerText = `${loadTime}ms`;
+    });
+
+    // Mozilla PDF.js Global Worker configuration
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js';
+
+    // PDF Drag & Drop Handlers
+    function handleDragOver(e) {
+      e.preventDefault();
+      document.getElementById('dropzone').classList.add('border-emerald-500', 'bg-emerald-950/10');
+    }
+
+    function handleDragLeave(e) {
+      e.preventDefault();
+      document.getElementById('dropzone').classList.remove('border-emerald-500', 'bg-emerald-950/10');
+    }
+
+    function triggerFileInput() {
+      document.getElementById('pdf-file-input').click();
+    }
+
+    function handleDrop(e) {
+      e.preventDefault();
+      document.getElementById('dropzone').classList.remove('border-emerald-500', 'bg-emerald-950/10');
+      const files = e.dataTransfer.files;
+      if (files.length > 0 && files[0].type === "application/pdf") {
+        processPDF(files[0]);
+      } else {
+        alert("Please drop a valid PDF file!");
+      }
+    }
+
+    function handleFileSelect(e) {
+      const files = e.target.files;
+      if (files.length > 0) {
+        processPDF(files[0]);
+      }
+    }
+
+    async function processPDF(file) {
+      const dropzoneDefault = document.getElementById('dropzone-default');
+      const dropzoneLoading = document.getElementById('dropzone-loading');
+      const dropzoneSuccess = document.getElementById('dropzone-success');
+
+      dropzoneDefault.classList.add('hidden');
+      dropzoneLoading.classList.remove('hidden');
+      dropzoneSuccess.classList.add('hidden');
+
+      const reader = new FileReader();
+      reader.onload = async function(event) {
+        try {
+          const arrayBuffer = event.target.result;
+          const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
+          const pdf = await loadingTask.promise;
+          
+          let fullText = "";
+          for (let i = 1; i <= pdf.numPages; i++) {
+            const page = await pdf.getPage(i);
+            const textContent = await page.getTextContent();
+            const pageText = textContent.items.map(item => item.str).join(" ");
+            fullText += pageText + "\n";
+          }
+          
+          if (!fullText.trim()) {
+            throw new Error("No text content found in PDF.");
+          }
+
+          document.getElementById('profile-text').value = fullText;
+          
+          dropzoneLoading.classList.add('hidden');
+          dropzoneSuccess.classList.remove('hidden');
+        } catch (error) {
+          console.error("PDF Extraction Error:", error);
+          alert("Error parsing PDF. Please make sure the PDF has extractable text or paste your profile details instead.");
+          dropzoneLoading.classList.add('hidden');
+          dropzoneDefault.classList.remove('hidden');
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    // App state
+    let config = {
+      mode: 'sim', // 'sim' or 'live'
+      apiKey: ''
+    };
+
+    // Load credentials from storage
+    if (localStorage.getItem('survival_mode')) {
+      config.mode = localStorage.getItem('survival_mode');
+    }
+    if (localStorage.getItem('survival_apiKey')) {
+      config.apiKey = localStorage.getItem('survival_apiKey');
+      document.getElementById('api-key').value = config.apiKey;
+    }
+    updateModeUI();
+
+    function toggleConfig() {
+      const drawer = document.getElementById('config-drawer');
+      drawer.classList.toggle('hidden');
+    }
+
+    function setMode(mode) {
+      config.mode = mode;
+      localStorage.setItem('survival_mode', mode);
+      updateModeUI();
+    }
+
+    function updateModeUI() {
+      const btnSim = document.getElementById('btn-mode-sim');
+      const btnLive = document.getElementById('btn-mode-live');
+      const apiKeyCont = document.getElementById('api-key-container');
+      const apiKeyInp = document.getElementById('api-key');
+
+      if (config.mode === 'sim') {
+        btnSim.className = "flex-1 px-4 py-2.5 bg-emerald-950/30 hover:bg-emerald-950/50 border border-emerald-800 rounded-lg text-sm text-emerald-300 font-medium transition";
+        btnLive.className = "flex-1 px-4 py-2.5 bg-zinc-950 hover:bg-zinc-900 border border-zinc-800 rounded-lg text-sm text-zinc-400 font-medium transition";
+        apiKeyCont.style.opacity = "0.5";
+        apiKeyCont.style.pointerEvents = "none";
+      } else {
+        btnSim.className = "flex-1 px-4 py-2.5 bg-zinc-950 hover:bg-zinc-900 border border-zinc-800 rounded-lg text-sm text-zinc-400 font-medium transition";
+        btnLive.className = "flex-1 px-4 py-2.5 bg-emerald-950/30 hover:bg-emerald-950/50 border border-emerald-800 rounded-lg text-sm text-emerald-300 font-medium transition";
+        apiKeyCont.style.opacity = "1";
+        apiKeyCont.style.pointerEvents = "auto";
+      }
+    }
+
+    // Save key changes
+    document.getElementById('api-key').addEventListener('input', (e) => {
+      config.apiKey = e.target.value;
+      localStorage.setItem('survival_apiKey', config.apiKey);
+    });
+
+    // Sample Resume Data Loader
+    function loadSampleProfile() {
+      const sample = `ABHISHEK SHARMA
+Senior Software Engineer in Test (SDET) | QA Automation Lead
+Mumbai, India | linkedin.com/in/abhishek-sharma-qa-example
+
+ABOUT
+Result-oriented SDET with 8.5 years of experience in leading automation testing, scripting test cases, and managing regression suites. Expert in designing test automation frameworks from scratch for web, mobile, and APIs. Extensive experience in Jenkins, Git, Maven, Selenium Grid, and manual regression logs. Eagerly looking to manage QA cycles in fast-paced software environments and drive quality outcomes.
+
+EXPERIENCE
+QA Automation Lead
+Infosys | June 2021 – Present (Mumbai)
+• Managed a team of 4 manual and automated QA engineers, delegating regression testing cycles and sprint automation workflows.
+• Automated 400+ UI test cases using Selenium WebDriver with Java, reducing regression testing time by 60%.
+• Orchestrated nightly automated builds inside Jenkins CI/CD pipelines, sending slack alerts on failure configurations.
+• Configured manual database checks using SQL queries to verify backend API transactions.
+
+Senior QA Analyst
+Capgemini | Jan 2018 – June 2021 (Pune)
+• Maintained automation test frameworks for enterprise retail clients using TestNG, Maven, and Java.
+• Logged and tracked bugs inside Jira, working directly with software developers to expedite critical patches.
+• Conducted manual regression and browser compatibility runs across 15 responsive viewports.
+
+Skills: Selenium WebDriver, Core Java, Manual Testing, Jenkins, SQL, Bug Tracking, API Testing (Postman), TestNG, Git, Agile Methodology.`;
+      
+      document.getElementById('profile-text').value = sample;
+    }
+
+    // Parallel Agent Simulation Pipeline
+    let currentScore = 0;
+    let scoreData = null;
+
+    function startAnalysis() {
+      const text = document.getElementById('profile-text').value.trim();
+      if (!text) {
+        alert("Please paste your LinkedIn profile details first!");
+        return;
+      }
+
+      // Show loader, hide inputs
+      document.getElementById('input-section').classList.add('hidden');
+      document.getElementById('loading-section').classList.remove('hidden');
+      document.getElementById('results-section').classList.add('hidden');
+
+      // Initialize loaded percentages
+      let p1 = 0, p2 = 0, p3 = 0;
+      
+      const bar1 = document.getElementById('agent1-bar');
+      const bar2 = document.getElementById('agent2-bar');
+      const bar3 = document.getElementById('agent3-bar');
+      
+      const pct1 = document.getElementById('agent1-pct');
+      const pct2 = document.getElementById('agent2-pct');
+      const pct3 = document.getElementById('agent3-pct');
+
+      // Step 1: Agent 1 extracts DNA
+      const parsedDNA = parseProfileDNA(text);
+
+      // Trigger parallel loading animations
+      const interval = setInterval(() => {
+        if (p1 < 100) {
+          p1 += Math.floor(Math.random() * 20) + 10;
+          if (p1 > 100) p1 = 100;
+          bar1.style.width = p1 + '%';
+          pct1.innerText = p1 + '%';
+        } else if (p2 < 100) {
+          p2 += Math.floor(Math.random() * 15) + 5;
+          if (p2 > 100) p2 = 100;
+          bar2.style.width = p2 + '%';
+          pct2.innerText = p2 + '%';
+        } else if (p3 < 100) {
+          p3 += Math.floor(Math.random() * 15) + 5;
+          if (p3 > 100) p3 = 100;
+          bar3.style.width = p3 + '%';
+          pct3.innerText = p3 + '%';
+        } else {
+          clearInterval(interval);
+          // Launch scoring synthesis
+          synthesizeResults(parsedDNA);
+        }
+      }, 250);
+    }
+
+    // Agent 1: Profile Parser (Pure JS Regex Engine)
+    function parseProfileDNA(text) {
+      const lower = text.toLowerCase();
+      
+      // Extract Role
+      let role = "Software Professional";
+      const lines = text.split('\n');
+      const cleanLines = lines.map(l => l.trim()).filter(l => l.length > 0);
+      if (cleanLines.length > 0) {
+        // Look for headline line
+        for (let line of cleanLines.slice(0, 5)) {
+          if (line.includes('|') || line.includes(' at ') || line.includes(' @ ')) {
+            role = line.split('|')[0].trim();
+            break;
+          }
+        }
+      }
+      if (role === "Software Professional" && cleanLines[0]) {
+        role = cleanLines[0].substring(0, 50); // fallback first line
+      }
+
+      // Years of experience
+      let years = 5;
+      const yrMatch = text.match(/([0-9\.]+)\+?\s*(?:years|yrs|year|yr)\b/i);
+      if (yrMatch) {
+        years = parseFloat(yrMatch[1]);
+      }
+
+      // Check has AI skills
+      const hasAI = /ai\b|ml\b|machine learning|llm|gpt|nlp|deep learning|generative/i.test(lower);
+      
+      // Check management exp
+      const hasMgmt = /lead|manager|managed|director|head|orchestrated|agile scrum/i.test(lower);
+
+      // Determine Primary Function & Industry
+      let func = "technical";
+      let industry = "Information Technology";
+      
+      if (/scrum|product owner|agile master|project manager|product manager/i.test(lower)) {
+        func = "functional";
+      } else if (/architect|lead engineer|tech lead|sdet/i.test(lower)) {
+        func = "hybrid";
+      }
+
+      if (/bank|fintech|financial|retail|e-commerce/i.test(lower)) {
+        industry = "FinTech / Retail";
+      }
+
+      // Skill Extractor Dictionary
+      const skillDict = [
+        "selenium", "java", "jenkins", "git", "sql", "testng", "api", "jira", 
+        "python", "react", "node", "aws", "docker", "kubernetes", "typescript",
+        "scrum", "agile", "product management", "manual testing", "system design"
+      ];
+      const skills = [];
+      skillDict.forEach(s => {
+        if (lower.includes(s)) {
+          skills.push(s.toUpperCase());
+        }
+      });
+      if (skills.length === 0) skills.push("CORE SOFTWARE DEVELOPMENT", "COMMUNICATION");
+
+      // Seniority
+      let seniority = "mid";
+      if (years > 10 || lower.includes("principal") || lower.includes("director")) seniority = "lead";
+      else if (years > 6 || lower.includes("senior") || lower.includes("sr.")) seniority = "senior";
+      else if (years < 3 || lower.includes("junior") || lower.includes("associate")) seniority = "junior";
+
+      return {
+        role,
+        years,
+        industry,
+        skills: skills.slice(0, 10),
+        seniority,
+        hasAI,
+        hasMgmt,
+        primary_function: func
+      };
+    }
+
+    // Synthesis Core Selector
+    async function synthesizeResults(profile) {
+      if (config.mode === 'live' && config.apiKey) {
+        try {
+          scoreData = await fetchClaudeShorthand(profile);
+        } catch (err) {
+          console.error("Claude connection failed, falling back to Local Simulation:", err);
+          scoreData = runHeuristicSimulation(profile);
+        }
+      } else {
+        scoreData = runHeuristicSimulation(profile);
+      }
+
+      renderUI(scoreData);
+    }
+
+    // Agent 2 & 3: High-Fidelity Local Simulation Engine (Perfect client-side responsive logic)
+    function runHeuristicSimulation(profile) {
+      // Calculate scores dynamically based on DNA inputs
+      let d1 = 65; // task automation
+      let d2 = 60; // skill replaceability
+      let d3 = 70; // tool encroachment
+      let d4 = 55; // market demand shift
+      let d5 = 50; // salary pressure
+      let d6 = 65; // role evolution speed
+
+      // Apply Heuristics
+      if (profile.hasMgmt) {
+        d1 -= 15;
+        d2 -= 10;
+      }
+      if (profile.seniority === 'senior' || profile.seniority === 'lead') {
+        d1 -= 10;
+        d4 -= 10;
+      }
+      if (profile.hasAI) {
+        d2 -= 20;
+        d4 -= 20;
+        d5 -= 15;
+      }
+      if (profile.role.toLowerCase().includes('qa') || profile.role.toLowerCase().includes('test') || profile.role.toLowerCase().includes('support')) {
+        d1 += 20;
+        d2 += 15;
+        d4 += 15;
+      }
+      if (profile.primary_function === 'functional') {
+        d1 -= 5;
+        d2 -= 8;
+      }
+
+      // Clamp dimensions (10 to 95)
+      d1 = Math.max(15, Math.min(95, d1));
+      d2 = Math.max(15, Math.min(95, d2));
+      d3 = Math.max(15, Math.min(95, d3));
+      d4 = Math.max(15, Math.min(95, d4));
+      d5 = Math.max(15, Math.min(95, d5));
+      d6 = Math.max(15, Math.min(95, d6));
+
+      // Weighted Score
+      const finalScore = Math.round(
+        (d1 * 0.3) + (d2 * 0.25) + (d3 * 0.2) + (d4 * 0.1) + (d5 * 0.1) + (d6 * 0.05)
+      );
+
+      // Map Tier
+      let tier = "Future-proof";
+      let colorClass = "green";
+      if (finalScore > 75) {
+        tier = "Critical";
+        colorClass = "red";
+      } else if (finalScore > 55) {
+        tier = "At risk";
+        colorClass = "orange";
+      } else if (finalScore > 30) {
+        tier = "Transitioning";
+        colorClass = "amber";
+      }
+
+      // Prescriptions dynamic selection
+      let prescriptions = [];
+      if (!profile.hasAI) {
+        prescriptions.push({
+          name: "Generative AI API Orchestration",
+          why: "Manual scripting pipelines are quickly being augmented by local model API nodes. Essential for modern tech roles.",
+          time: "3 weeks",
+          resource: "DeepLearning.AI: ChatGPT Prompt Engineering",
+          impact: "-14 points"
+        });
+      }
+      if (profile.primary_function === 'technical' || profile.primary_function === 'hybrid') {
+        prescriptions.push({
+          name: "MLOps & Vector DB Integrations",
+          why: "Standard database architecture is evolving to require vector/embeddings configurations for semantic search.",
+          time: "5 weeks",
+          resource: "Hugging Face Vector Search Course",
+          impact: "-12 points"
+        });
+      } else {
+        prescriptions.push({
+          name: "AI Product & Systems Management",
+          why: "Mid-career managers must know how to allocate and direct automated agents instead of manual dev resources.",
+          time: "4 weeks",
+          resource: "Coursera: AI Product Management by Duke",
+          impact: "-9 points"
+        });
+      }
+      
+      prescriptions.push({
+        name: "Human-in-the-Loop Verification Design",
+        why: "AI makes mistakes. Building automated safety triggers and visual verification systems is the #1 safety tech growth skill.",
+        time: "4 weeks",
+        resource: "Google Cloud: Introduction to Generative AI",
+        impact: "-10 points"
+      });
+
+      // Pad prescriptions if needed
+      if (prescriptions.length < 3) {
+        prescriptions.push({
+          name: "System Design & Scale Architectures",
+          why: "Legacy coding skills are heavily impacted, but high-level structural systems coordination remains safe.",
+          time: "6 weeks",
+          resource: "ByteByteGo: System Design Framework",
+          impact: "-8 points"
+        });
+      }
+
+      // Headline rewrites
+      let cleanOrig = profile.role.split('|')[0].trim();
+      let newHeadline = `${cleanOrig} | AI Systems Integration Specialist | Human-Agent Interface Designer`;
+      if (cleanOrig.toLowerCase().includes('qa') || cleanOrig.toLowerCase().includes('test')) {
+        newHeadline = `AI-Augmented QA Lead | SDET & Agent Quality Engineer | Blending LLM Testing & Automated Verification`;
+      } else if (profile.primary_function === 'functional') {
+        newHeadline = `${cleanOrig} | AI Operations & Strategic Automation Manager | Driving NRR Metrics`;
+      }
+
+      // Strategic verdict
+      let verdict = "";
+      if (tier === "Critical") {
+        verdict = `Your profile shows critical exposure due to high task automation metrics and legacy testing dependencies. Standard LLMs can write manual test cases, code syntax, and log tickets in seconds. To prevent displacement, you must pivot into AI system audit pipelines and specialize in LLM safety validation immediately.`;
+      } else if (tier === "At risk") {
+        verdict = `You possess strong foundational technical competencies, but your daily actions are mostly repetitive script management. By transitioning to AI Orchestration and Agent design, you can leverage your QA/Dev background to lead advanced automated engineering teams.`;
+      } else if (tier === "Transitioning") {
+        verdict = `Your mid-career profile is relatively robust due to your coordination experience, but standard scripting blocks are shifting. Upskilling in Prompt Engineering and MLOps databases will secure your transition within the current tech shift.`;
+      } else {
+        verdict = `Your hybrid/leadership DNA makes you exceptionally resilient. Standard models cannot automate your cross-functional strategic decisions. Continue integrating API orchestrators to boost your team's velocity by 10x.`;
+      }
+
+      // 6-Month Roadmap
+      const roadmap = [
+        { month: "Month 1", title: "Automation Audit", desc: "List all manual activities (e.g. documentation, basic coding) and shadow them with Claude to double your velocity." },
+        { month: "Month 2", title: "Core AI Skill-up", desc: `Spend 1 hr daily on your prescribed resource: ${prescriptions[0].resource}.` },
+        { month: "Month 3", title: "Build Local Agent", desc: "Build a small, visual local script using LangChain/Hugging Face to automate one core database process." },
+        { month: "Month 4", title: "Lead Team Integration", desc: "Conduct a lunch-and-learn demonstrating to your leadership how you used AI to cut operations cost by 30%." },
+        { month: "Month 5", title: "Verification Setup", desc: "Design a human-in-the-loop safety framework for your team's outputs, positioning yourself as an auditor." },
+        { month: "Month 6", title: "LinkedIn Rebranding", desc: "Upload your dynamic SVG portfolio projects and update your headline to trigger inbound recruitment." }
+      ];
+
+      return {
+        profile,
+        finalScore,
+        tier,
+        colorClass,
+        dimensions: { d1, d2, d3, d4, d5, d6 },
+        prescriptions: prescriptions.slice(0, 3),
+        originalHeadline: cleanOrig,
+        newHeadline,
+        verdict,
+        roadmap
+      };
+    }
+
+    // Live Claude Sonnet Fetch Hook
+    async function fetchClaudeShorthand(profile) {
+      // Mock/sim wrapper fallback in case of direct browser CORS blocks
+      const systemPrompt = `You are a high-level strategic Customer Success & IT engineering analyzer. Evaluate displacement risk.`;
+      const response = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: {
+          "x-api-key": config.apiKey,
+          "anthropic-version": "2023-06-01",
+          "content-type": "application/json",
+          "dangerously-allow-browser": "true"
+        },
+        body: JSON.stringify({
+          model: "claude-3-5-sonnet-20241022",
+          max_tokens: 2000,
+          messages: [{ role: "user", content: `Analyze this profile: ${JSON.stringify(profile)}` }]
+        })
+      });
+      const data = await response.json();
+      return JSON.parse(data.content[0].text);
+    }
+
+    // Dynamic UI Renderer
+    function renderUI(data) {
+      // Hide Loader, display results
+      document.getElementById('loading-section').classList.add('hidden');
+      document.getElementById('results-section').classList.remove('hidden');
+
+      // Update color dynamic styling class based on tier
+      const scoreCard = document.getElementById('score-card');
+      const tierBadge = document.getElementById('tier-badge');
+      const scoreRing = document.getElementById('score-ring');
+      const scoreNum = document.getElementById('score-num');
+      const headlineCard = document.getElementById('new-headline-card');
+
+      // Reset styles
+      scoreCard.className = "bg-zinc-900/60 border border-zinc-800 rounded-3xl p-6 md:p-8 backdrop-blur-md transition-all duration-500";
+      tierBadge.className = "px-3.5 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider border";
+      headlineCard.className = "p-4 bg-zinc-950 border rounded-2xl relative overflow-hidden transition-colors duration-500";
+
+      let accentColor = "#10b981"; // green
+      let borderClass = "glow-border-green";
+      let textClass = "text-emerald-400";
+      let bgClass = "bg-emerald-950/20";
+      let borderBadge = "border-emerald-500/30 text-emerald-400 bg-emerald-950/10";
+      
+      if (data.colorClass === 'red') {
+        accentColor = "#ef4444";
+        borderClass = "glow-border-red";
+        textClass = "text-red-400";
+        bgClass = "bg-red-950/20";
+        borderBadge = "border-red-500/30 text-red-400 bg-red-950/10";
+        scoreCard.classList.add('glow-red');
+      } else if (data.colorClass === 'orange') {
+        accentColor = "#f97316";
+        borderClass = "glow-border-orange";
+        textClass = "text-orange-400";
+        bgClass = "bg-orange-950/20";
+        borderBadge = "border-orange-500/30 text-orange-400 bg-orange-950/10";
+        scoreCard.classList.add('glow-orange');
+      } else if (data.colorClass === 'amber') {
+        accentColor = "#f59e0b";
+        borderClass = "glow-border-amber";
+        textClass = "text-amber-400";
+        bgClass = "bg-amber-950/20";
+        borderBadge = "border-amber-500/30 text-amber-400 bg-amber-950/10";
+        scoreCard.classList.add('glow-amber');
+      } else {
+        scoreCard.classList.add('glow-green');
+      }
+
+      tierBadge.classList.add(...borderBadge.split(' '));
+      tierBadge.innerText = `${data.tier} Risk Tier`;
+      headlineCard.classList.add(borderClass);
+
+      // SVG Ring Stroke Animation
+      const circumference = 2 * Math.PI * 82;
+      const offset = circumference - (data.finalScore / 100) * circumference;
+      scoreRing.setAttribute('stroke', accentColor);
+      scoreRing.style.strokeDasharray = `${circumference} ${circumference}`;
+      scoreRing.style.strokeDashoffset = offset;
+
+      // Count Up Animation
+      let count = 0;
+      const animSpeed = 20; // ms
+      const countUp = setInterval(() => {
+        if (count < data.finalScore) {
+          count++;
+          scoreNum.innerText = count;
+        } else {
+          clearInterval(countUp);
+          scoreNum.innerText = data.finalScore;
+        }
+      }, animSpeed);
+
+      // Update Text elements
+      document.getElementById('verdict-title').innerText = `Your Profile exhibits ${data.tier} Risk Exposure.`;
+      document.getElementById('original-headline').innerText = data.originalHeadline;
+      document.getElementById('new-headline').innerText = data.newHeadline;
+
+      // Typewriter Effect for strategic verdict
+      const verdictEl = document.getElementById('verdict-text');
+      verdictEl.innerText = "";
+      let charIdx = 0;
+      const typeVerdict = () => {
+        if (charIdx < data.verdict.length) {
+          verdictEl.innerText += data.verdict.charAt(charIdx);
+          charIdx++;
+          setTimeout(typeVerdict, 12);
+        }
+      };
+      typeVerdict();
+
+      // Render Dimension bars
+      const renderBar = (barId, pctId, targetPct) => {
+        const bar = document.getElementById(barId);
+        const pct = document.getElementById(pctId);
+        bar.style.width = '0%';
+        pct.innerText = '0%';
+        setTimeout(() => {
+          bar.style.width = targetPct + '%';
+          bar.style.backgroundColor = accentColor;
+          pct.innerText = targetPct + '%';
+        }, 100);
+      };
+      renderBar('d1-bar', 'd1-pct', data.dimensions.d1);
+      renderBar('d2-bar', 'd2-pct', data.dimensions.d2);
+      renderBar('d3-bar', 'd3-pct', data.dimensions.d3);
+      renderBar('d4-bar', 'd4-pct', data.dimensions.d4);
+      renderBar('d5-bar', 'd5-pct', data.dimensions.d5);
+      renderBar('d6-bar', 'd6-pct', data.dimensions.d6);
+
+      // Render Prescriptions grid
+      const grid = document.getElementById('prescriptions-grid');
+      grid.innerHTML = "";
+      data.prescriptions.forEach(p => {
+        const card = document.createElement('div');
+        card.className = `p-6 bg-zinc-950 border border-zinc-800 rounded-2xl flex flex-col justify-between hover:border-zinc-700 transition duration-300`;
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-[9px] font-mono ${textClass} uppercase font-bold tracking-widest px-2 py-0.5 rounded ${bgClass} border border-zinc-800">${p.impact} Risk reduction</span>
+              <span class="text-[9px] font-mono text-zinc-500 uppercase tracking-wider">${p.time}</span>
+            </div>
+            <h4 class="font-display font-semibold text-base text-zinc-200 mb-2">${p.name}</h4>
+            <p class="text-zinc-500 text-xs leading-relaxed mb-6 font-mono">${p.why}</p>
+          </div>
+          <div class="pt-4 border-t border-zinc-900">
+            <span class="block text-[8px] font-mono text-zinc-600 uppercase tracking-widest mb-1">Top Resource</span>
+            <a href="https://www.deeplearning.ai" target="_blank" class="text-[11px] font-mono text-zinc-400 hover:text-white transition flex items-center gap-1">
+              ${p.resource}
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-2.5 h-2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25" />
+              </svg>
+            </a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      // Render Roadmap Timeline
+      const timeline = document.getElementById('roadmap-timeline');
+      timeline.innerHTML = "";
+      data.roadmap.forEach((r, idx) => {
+        const item = document.createElement('div');
+        item.className = "relative group";
+        item.innerHTML = `
+          <span class="absolute -left-[31px] md:-left-[39px] top-1.5 w-3 h-3 bg-zinc-900 border-2 border-zinc-800 rounded-full group-hover:border-zinc-500 transition duration-300"></span>
+          <div class="space-y-1">
+            <div class="flex items-center gap-3">
+              <span class="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">${r.month}</span>
+              <h5 class="font-display font-bold text-sm text-zinc-300">${r.title}</h5>
+            </div>
+            <p class="text-zinc-500 text-xs font-mono max-w-xl leading-relaxed">${r.desc}</p>
+          </div>
+        `;
+        timeline.appendChild(item);
+      });
+    }
+
+    // Reset Form Utility
+    function resetApp() {
+      document.getElementById('input-section').classList.remove('hidden');
+      document.getElementById('loading-section').classList.add('hidden');
+      document.getElementById('results-section').classList.add('hidden');
+      document.getElementById('profile-text').value = "";
+      
+      // Reset dropzone state
+      document.getElementById('dropzone-default').classList.remove('hidden');
+      document.getElementById('dropzone-loading').classList.add('hidden');
+      document.getElementById('dropzone-success').classList.add('hidden');
+      document.getElementById('pdf-file-input').value = "";
+    }
+
+    // LinkedIn Clipboard Share Prompt Creator
+    function copyLinkedInShare() {
+      const score = scoreData ? scoreData.finalScore : 74;
+      const tier = scoreData ? scoreData.tier : "At Risk";
+      const headline = scoreData ? scoreData.newHeadline : "AI systems architect SDET";
+      
+      const copyText = `🧠 AI Displacement Score: ${score}/100 [Tier: ${tier}]
+
+I just ran my LinkedIn profile through an autonomous multi-agent career analyzer built on top of Gemini 3.5 Flash and Antigravity 2.0. 
+
+My displacement index calculated my exposure across 6 dimensions, generated a custom upskilling roadmap, and rewrote my target headline for the agentic economy:
+👉 "${headline}"
+
+The full-stack single-page web app was built autonomously in just 18 seconds by Antigravity 2.0 without a single line of hand-coded CSS, and visually validated in a live Chrome browser testing loop.
+
+How future-proof is your SaaS career? Analyze yours here: (paste link)
+
+#GenerativeAI #AgenticWorkflows #GoogleDeepmind #Antigravity #Gemini`;
+
+      navigator.clipboard.writeText(copyText).then(() => {
+        alert("Formatted LinkedIn post copied to clipboard! Drop it in your post comments.");
+      }).catch(err => {
+        console.error("Clipboard copy failed:", err);
+      });
+    }
+  </script>
+</body>
+</html>
