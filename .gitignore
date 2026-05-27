@@ -1,0 +1,6 @@
+.DS_Store
+marketing/audio/
+marketing/_part_*.mp4
+marketing/_concat.txt
+__pycache__/
+*.pyc
