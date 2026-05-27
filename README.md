@@ -1,238 +1,255 @@
-**AI Survival Score 🚨🤖**
+<div align="center">
 
-An ultra-modern, agentic AI-powered career displacement risk analyzer built using Google Antigravity + Gemini 3.5 Flash.
+# AI Survival Score
 
-**🔗 Live Demo:**
-[AI Survival Score Live App](https://productdecoded.github.io/ai-survival-score/)
+**An ultra-modern, agentic AI-powered career displacement risk analyzer.**
+**Built with Antigravity 2.0 + Gemini 3.5 Flash.**
 
-**Upload your LinkedIn PDF or paste your profile and instantly receive:**
+[![Live Demo](https://img.shields.io/badge/Live_Demo-online-10B981?style=for-the-badge)](https://productdecoded.github.io/ai-survival-score/)
+[![Built With](https://img.shields.io/badge/Built_with-Antigravity_2.0-09090b?style=for-the-badge)](#built-with)
+[![Model](https://img.shields.io/badge/Model-Gemini_3.5_Flash-F59E0B?style=for-the-badge)](#built-with)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](#license)
 
-Your AI displacement risk score
-Multi-dimensional automation analysis
-AI-proof career recommendations
-Optimized LinkedIn headline
-6-month survival roadmap
-Parallel agent simulation visualizations
+[**Live Demo**](https://productdecoded.github.io/ai-survival-score/) · [**Marketing Deck (PDF)**](marketing/deck.pdf) · [**Marketing Video (MP4)**](marketing/video.mp4) · [**Slides (PPTX)**](marketing/deck.pptx)
+
+</div>
+
+---
+
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [Why this project exists](#why-this-project-exists)
+- [Built with](#built-with)
+- [Core features](#core-features)
+- [Parallel agent architecture](#parallel-agent-architecture)
+- [Simulated build metrics](#simulated-build-metrics)
+- [Marketing assets](#marketing-assets)
+- [Running locally](#running-locally)
+- [Privacy](#privacy)
+- [Optional Claude API mode](#optional-claude-api-mode)
+- [Intended audience](#intended-audience)
+- [Vision](#vision)
+- [Future enhancements](#future-enhancements)
+- [License](#license)
+
+---
+
+## What it does
+
+Upload your LinkedIn PDF or paste your profile and instantly receive:
+
+- An **AI displacement risk score**
+- A **multi-dimensional automation analysis**
+- **AI-proof career recommendations**
+- An **optimized LinkedIn headline**
+- A **6-month survival roadmap**
+- **Parallel agent simulation** visualizations
 
 Built as a futuristic showcase of multi-agent concurrent software orchestration.
 
-**⚡ Why This Project Exists**
+---
 
-Most professionals still underestimate how rapidly AI systems are automating repetitive technical workflows.
+## Why this project exists
 
-**This project demonstrates:**
+Most professionals still underestimate how rapidly AI systems are automating repetitive technical workflows. This project demonstrates:
 
-how fast autonomous AI engineering systems can prototype production-grade interfaces,
-how multi-agent concurrency changes development economics,
-and how software engineering is shifting from:
+- How fast autonomous AI engineering systems can prototype production-grade interfaces.
+- How multi-agent concurrency changes development economics.
+- How software engineering is shifting from *"human writes code"* to *"humans orchestrate intelligent agents."*
 
-“human writes code”
+---
 
-to:
+## Built with
 
-“humans orchestrate intelligent agents.”
+| Layer | Tool |
+| --- | --- |
+| Agentic build runtime | **Antigravity 2.0** |
+| Reasoning model | **Gemini 3.5 Flash** |
+| UI framework | HTML5 + TailwindCSS |
+| Application logic | Vanilla JavaScript |
+| Client-side parsing | PDF.js |
+| Optional live mode | Anthropic Claude API |
 
-**🌐 Live Demo**
-Try it here:
+---
 
-[Launch AI Survival Score](https://productdecoded.github.io/ai-survival-score/)
+## Core features
 
-**🧠 Built With**
-HTML5
-TailwindCSS
-Vanilla JavaScript
-PDF.js
-Gemini 3.5 Flash
-Antigravity 2.0 Agentic Runtime
+### 1. AI Survival Score engine
 
-**🚀 Core Features**
-1. AI Survival Score Engine
+Analyzes a LinkedIn profile and calculates a weighted final displacement score across:
 
-Analyzes a LinkedIn profile and calculates:
+- Task automation exposure
+- Skill replaceability
+- AI tool encroachment
+- Market demand pressure
+- Salary compression risk
+- Role evolution speed
 
-Task automation exposure
-Skill replaceability
-AI tool encroachment
-Market demand pressure
-Salary compression risk
-Role evolution speed
+### 2. Parallel agent simulation
 
-Outputs a weighted final displacement score.
+The interface visually simulates multiple AI agents operating concurrently, mirroring real-world multi-agent orchestration systems. See [Parallel agent architecture](#parallel-agent-architecture) for details.
 
-2. Parallel Agent Simulation
+### 3. LinkedIn PDF parsing
 
-The interface visually simulates multiple AI agents operating concurrently:
+Drag-and-drop LinkedIn-exported PDFs directly into the app. Uses **PDF.js** for client-side extraction and local browser processing — no backend required.
 
-Agent 1 → Profile DNA Extractor
-Agent 2 → Risk Modeling Engine
-Agent 3 → Upskilling Recommendation System
+### 4. Dynamic risk visualization
 
-This mirrors real-world multi-agent orchestration systems.
+- Animated SVG score ring
+- Real-time progress bars
+- Typewriter strategic verdict
+- Adaptive risk color systems
+- Responsive futuristic UI
 
-3. LinkedIn PDF Parsing
+### 5. AI-powered career prescriptions
 
-Drag-and-drop LinkedIn exported PDFs directly into the app.
+- Top upskilling recommendations
+- Learning resources
+- Estimated impact reduction
+- Timeline-based roadmap
 
-**The app uses:**
+---
 
-PDF.js
-client-side extraction
-local browser processing
+## Parallel agent architecture
 
-No backend required.
+This project was built using an **agent-first development model**. Instead of the sequential prompt → wait → fix → re-prompt cycle, multiple autonomous agents handled the workload in parallel:
 
-4. Dynamic Risk Visualization
+| Agent | Responsibility |
+| --- | --- |
+| **Agent 1** — Profile DNA Extractor | Parses the LinkedIn profile and extracts structured signals. |
+| **Agent 2** — Risk Modeling Engine | Scores automation exposure across six dimensions. |
+| **Agent 3** — Upskilling Recommendation System | Generates the AI-proof career roadmap. |
 
-**Includes:**
+Concurrent execution, shared state, single render — this dramatically reduced iteration time.
 
-animated SVG score ring
-real-time progress bars
-typewriter strategic verdict
-adaptive risk color systems
-responsive futuristic UI
-5. AI-Powered Career Prescriptions
+---
 
-**Generates:**
+## Simulated build metrics
 
-top upskilling recommendations
-learning resources
-estimated impact reduction
-timeline-based roadmap
-🧬 Architectural Philosophy
+| Metric | Value |
+| --- | --- |
+| Build runtime | **~18 seconds** |
+| Agents in parallel | **3** |
+| Estimated tokens processed | **~48,000** |
+| Agent throughput | **~1,540 tok/s** |
+| Dev loop compression | **~12×** |
 
-**This project intentionally avoids:**
+> *Numbers reflect the simulated agentic build session shown in the in-app status bar.*
 
-React
-heavy frameworks
-backend dependencies
-database setup
+---
 
-Everything runs in-browser to maximize:
+## Marketing assets
 
-speed
-portability
-demo velocity
-agent-generated maintainability
+A full marketing package lives under [`marketing/`](marketing/):
 
-The goal was rapid autonomous generation using AI-native workflows.
+| Asset | Description | File |
+| --- | --- | --- |
+| Marketing deck (PPTX) | Editable PowerPoint deck, 10 slides | [`marketing/deck.pptx`](marketing/deck.pptx) |
+| Marketing deck (PDF) | Print-ready PDF, 10 slides @ 1920×1080 | [`marketing/deck.pdf`](marketing/deck.pdf) |
+| Marketing video | 1080p H.264 / AAC, ~104 seconds, narrated | [`marketing/video.mp4`](marketing/video.mp4) |
+| Slide images | Individual 1920×1080 PNGs for social use | [`marketing/slides/`](marketing/slides/) |
+| Generator | Single source-of-truth Python pipeline | [`marketing/build.py`](marketing/build.py) |
 
-⚙️ Agentic Development Workflow
+To regenerate everything from scratch:
 
-This project was built using an agent-first development model.
+```bash
+python3 marketing/build.py
+```
 
-Instead of sequential prompting:
+Requires `ffmpeg`, `python-pptx`, `Pillow`, and the macOS `say` / `afconvert` utilities (used for narration).
 
-Prompt → Wait → Fix → Re-prompt
+---
 
-**multiple autonomous agents handled:**
-
-UI generation
-scoring logic
-interaction systems
-styling
-loading states
-parsing workflows
-risk synthesis
-roadmap generation
-
-in parallel.
-
-This dramatically reduced iteration time.
-
-**📊 Simulated Build Metrics**
-
-Metric	Value
-
-Build Runtime:	~18 seconds
-
-Agents in Parallel:	3
-
-Estimated Tokens Processed:	~48k
-
-Agent Throughput:	~1540 tok/s
-
-Dev Loop Compression:	~12x
-
-**🧪 Running Locally**
+## Running locally
 
 Clone the repository:
 
+```bash
 git clone https://github.com/productdecoded/ai-survival-score.git
+cd ai-survival-score
+```
 
-Open:
+Open `index.html` directly, or run a lightweight local server:
 
-index.html
-
-Or run a lightweight local server:
-
-python -m http.server 8000
+```bash
+python3 -m http.server 8000
+```
 
 Then visit:
 
+```
 http://localhost:8000
-🔐 Privacy
+```
 
-All parsing and analysis runs locally in the browser.
+---
 
-No personal LinkedIn data is transmitted externally unless live API mode is manually enabled.
+## Privacy
 
-**🧰 Optional Claude API Mode**
+All parsing and analysis runs **locally in the browser**. No personal LinkedIn data is transmitted externally unless live API mode is manually enabled.
 
-The app includes a configurable live API mode using Anthropic Claude.
+---
 
-**Users can:**
+## Optional Claude API mode
 
-toggle between simulation mode and live mode
-locally store API keys in browser storage
-test real-time AI responses
-🎯 Intended Audience
-SaaS professionals
-QA engineers
-Technical Account Managers
-SDETs
-Product Managers
-AI enthusiasts
-LinkedIn creators
-Agentic AI builders
-🌌 Vision
+The app includes a configurable live API mode using Anthropic Claude. Users can:
 
-The future of software development is not just AI-assisted coding.
+- Toggle between simulation mode and live mode
+- Locally store API keys in browser storage
+- Test real-time AI responses
 
-**It is:**
+---
 
-autonomous orchestration,
-concurrent reasoning,
-distributed agent execution,
-and human-directed cognitive systems.
+## Intended audience
+
+- SaaS professionals
+- QA engineers
+- Technical Account Managers
+- SDETs
+- Product Managers
+- AI enthusiasts
+- LinkedIn creators
+- Agentic AI builders
+
+---
+
+## Vision
+
+The future of software development is not just AI-assisted coding. It is:
+
+- **Autonomous orchestration**
+- **Concurrent reasoning**
+- **Distributed agent execution**
+- **Human-directed cognitive systems**
 
 This project is an early prototype of that future.
 
-**📸 Demo Ideas**
+---
 
-**Perfect for:**
+## Future enhancements
 
-LinkedIn showcases
-AI engineering portfolios
-conference demos
-YouTube walkthroughs
-hackathon submissions
-product experimentation
-🛠 Future Enhancements
-Real LLM orchestration
-Vector DB memory
-Multi-profile benchmarking
-Resume optimization export
-AI career forecasting
-Team-level displacement analytics
-Live labor market integrations
-Voice interaction agents
-📄 License
+- Real LLM orchestration
+- Vector DB memory
+- Multi-profile benchmarking
+- Resume optimization export
+- AI career forecasting
+- Team-level displacement analytics
+- Live labor market integrations
+- Voice interaction agents
 
-**MIT License**
+---
 
-Use freely for experimentation, demos, and educational purposes.
+## License
+
+**MIT License** — use freely for experimentation, demos, and educational purposes.
+
+---
+
+<div align="center">
 
 **✨ Built with Antigravity 2.0 + Gemini 3.5 Flash**
 
-“The scary thing is not that AI writes code fast anymore.
-The scary thing is how fast parallel AI systems compound engineering throughput.”
+> *"The scary thing is not that AI writes code fast anymore.*
+> *The scary thing is how fast parallel AI systems compound engineering throughput."*
+
+</div>
