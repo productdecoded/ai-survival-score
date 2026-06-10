@@ -10,7 +10,9 @@ This folder is the canonical marketing kit for **AI Survival Score** — a deck,
 | [`deck.pdf`](deck.pdf) | PDF | Shareable, print-ready deck |
 | [`video.mp4`](video.mp4) | H.264 / AAC @ 1080p, ~104s | Narrated marketing video |
 | [`slides/`](slides/) | 1920×1080 PNG | Individual slide images for social posts |
-| [`build.py`](build.py) | Python | Generates everything above |
+| [`demo.gif`](demo.gif) | Looping GIF | Live product walkthrough (used in the root README) |
+| [`build.py`](build.py) | Python | Generates the deck, slides, and video |
+| [`make_demo_gif.py`](make_demo_gif.py) | Python | Records the live app and builds `demo.gif` |
 
 ## Regenerating everything
 
@@ -26,12 +28,21 @@ The script produces, in order:
 4. Per-slide narration via macOS `say` → WAV (regenerated under `audio/`).
 5. Per-slide MP4 segments stitched into the final `video.mp4` via `ffmpeg`.
 
+## Regenerating the demo GIF
+
+```bash
+python3 marketing/make_demo_gif.py
+```
+
+This drives the real `index.html` in a headless Chromium (Playwright), walks the full product flow — hero → sample profile → parallel agents → animated results — while recording video, then transcodes it into the optimized, looping [`demo.gif`](demo.gif) embedded in the root README.
+
 ## Requirements
 
 - macOS (uses `say` for TTS and `afconvert` for audio conversion)
 - `ffmpeg` ≥ 6
 - Python 3.9+
 - `python-pptx`, `Pillow`
+- `playwright` (+ `python -m playwright install chromium`) — only for `make_demo_gif.py`
 
 ## Editing the script / slide content
 
